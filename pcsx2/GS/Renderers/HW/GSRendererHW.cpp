@@ -10519,7 +10519,7 @@ bool GSRendererHW::TryGSMemClear(bool no_rt, bool preserve_rt, bool invalidate_r
 				rt_end_bp, m_cached_ctx.FRAME.PSM, m_cached_ctx.FRAME.FBW, m_cached_ctx.FRAME.FBMSK);
 
 			GSUploadQueue clear_queue;
-			clear_queue.transfer_type = EEGS_TransferType::Clear;
+			clear_queue.transfer_type = GetConstantDirectWriteMemClearColor() == 0 ? EEGS_TransferType::Clear : EEGS_TransferType::EE_to_GS;
 			clear_queue.draw = s_n;
 			clear_queue.rect = m_r;
 			clear_queue.blit.DBP = m_cached_ctx.FRAME.Block();
@@ -10551,7 +10551,7 @@ bool GSRendererHW::TryGSMemClear(bool no_rt, bool preserve_rt, bool invalidate_r
 				ds_end_bp, m_cached_ctx.ZBUF.PSM, m_cached_ctx.FRAME.FBW);
 
 			GSUploadQueue clear_queue;
-			clear_queue.transfer_type = EEGS_TransferType::Clear;
+			clear_queue.transfer_type = m_vertex->buff[1].XYZ.Z == 0 ? EEGS_TransferType::Clear : EEGS_TransferType::EE_to_GS;
 			clear_queue.draw = s_n;
 			clear_queue.rect = m_r;
 			clear_queue.blit.DBP = m_cached_ctx.ZBUF.Block();
