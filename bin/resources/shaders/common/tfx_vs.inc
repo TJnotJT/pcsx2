@@ -228,7 +228,7 @@ VSOutputGeneric vs_expand_none_impl(uint vid)
 
 VSOutputGeneric vs_expand_point_impl(uint vid)
 {
-	VSOutputGeneric vout = vs_main_impl(load_vertex(vid));
+	VSOutputGeneric vout = vs_main_impl(load_vertex(vid >> 2));
 	if ((vid & 1u) != 0u)
 		vout.p.x += cb.point_size.x;
 	if ((vid & 2u) != 0u)
