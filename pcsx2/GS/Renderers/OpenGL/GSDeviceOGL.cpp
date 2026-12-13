@@ -778,7 +778,7 @@ bool GSDeviceOGL::CreateTextureFX()
 	// We currently only use static branches on GL. In the future if
 	// dynamic branches are ever used for e.g. uber shaders, note that they
 	// may break and/or crash some older GL drivers on Intel/Nvidia.
-	if (!GetTFXShaderSource(&*shader, false))
+	if (!GetTFXShaderSource(&*shader, true))
 	{
 		Host::ReportErrorAsync("GS", "Failed to resolve includes/branches for tfx shader.");
 		return false;
