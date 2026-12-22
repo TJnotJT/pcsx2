@@ -232,7 +232,7 @@ VSOutputGeneric vs_expand_point_impl(uint vid)
 	if ((vid & 1u) != 0u)
 		vout.p.x += cb.point_size.x;
 	if ((vid & 2u) != 0u)
-		vout.p.y += cb.point_size.y;
+		vout.p.y += cb.point_size.y * VS_Y_FLIP;
 	return vout;
 }
 
