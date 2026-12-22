@@ -26,5 +26,5 @@ PS_STATIC float4 tfx(float4 T, float4 C)
 		C_out = min(C_out, 255.f);
 	_ENDIF_
 
-	return C_out;
+	return floor(C_out);
 }
